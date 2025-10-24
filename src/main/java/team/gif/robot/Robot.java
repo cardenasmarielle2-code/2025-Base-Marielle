@@ -9,7 +9,10 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import team.gif.lib.logging.EventFileLogger;
 import team.gif.lib.logging.TelemetryFileLogger;
+import team.gif.robot.commands.CIMJoystick;
+import team.gif.robot.subsystems.LimitSwitch;
 import team.gif.robot.subsystems.drivers.Pigeon;
+import team.gif.robot.subsystems.drivers.Talon;
 
 /**
  * The VM is configured to automatically run this class, and to call the functions corresponding to
@@ -21,8 +24,9 @@ public class Robot extends TimedRobot {
   private static Command autonomousCommand;
   private RobotContainer robotContainer;
   public static OI oi;
-
+  public static LimitSwitch limitSwitch;
   public static Pigeon pigeon;
+  public static Talon talonSRX;
 
   public static UI ui;
 
@@ -39,8 +43,13 @@ public class Robot extends TimedRobot {
     robotContainer = new RobotContainer();
 
     //These should be at or near the bottom
+    talonSRX.setDefultCommand(new CIMJoystick());
     oi = new OI();
     ui = new UI();
+    pigeon.addToShuffleboard( "BAB" , "heading");
+    pigeon = new Pigeon(RobotMap.PIGEON_ID);
+    talonSRX = new Talon();
+
 
   }
 
@@ -60,6 +69,7 @@ public class Robot extends TimedRobot {
     CommandScheduler.getInstance().run();
 
     ui.update();
+    System.out.println(limitSwitch.getlimitSwitchinput());
 
   }
 
@@ -111,3 +121,4 @@ public class Robot extends TimedRobot {
   @Override
   public void simulationPeriodic() {}
 }
+

@@ -4,10 +4,17 @@
 
 package team.gif.robot.subsystems;
 
+import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import team.gif.robot.RobotMap;
 
-public class ExampleSubsystem extends SubsystemBase {
-    /** Creates a new ExampleSubsystem. */
-    public ExampleSubsystem() {}
+public class LimitSwitch extends SubsystemBase {
+    private static DigitalInput limitSwitch;
+    public LimitSwitch() {
+        limitSwitch = new DigitalInput (RobotMap.LIMIT_SWITCH_ID);
+    }
+    public boolean getlimitSwitchinput(){
+        return limitSwitch.get();
+    }
 
 }
