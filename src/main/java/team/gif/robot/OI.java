@@ -5,6 +5,8 @@ import edu.wpi.first.wpilibj2.command.PrintCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import team.gif.robot.commands.GetFPGATimestamp;
+import team.gif.robot.commands.TalonForward;
+import team.gif.robot.commands.TalonReverse;
 
 public class OI {
     /*
@@ -91,6 +93,8 @@ public class OI {
          *   aX.onTrue(new PrintCommand("aX"));
          */
         dA.onTrue(new GetFPGATimestamp());
+        dX.whileTrue(new TalonForward());
+        dB.whileTrue(new TalonReverse());
 
 
     }

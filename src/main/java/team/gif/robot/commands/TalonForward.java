@@ -19,7 +19,7 @@ public class TalonForward extends Command {
     // Called every time the scheduler runs (~20ms) while the command is scheduled
     @Override
     public void execute() {
-        Robot.talonSRX.MoveSRX(Constants.TALON_MOTOR_PERCENT);
+        Robot.talonSRX.moveSRX(Constants.TALON_MOTOR_PERCENT);
     }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.
@@ -31,8 +31,8 @@ public class TalonForward extends Command {
     // Called when the command ends or is interrupted.
     @Override
     public void end(boolean interrupted) {
-        Robot.talonSRX.MoveSRX(0);
-        Robot.talonSRX.MoveSRX(-Constants.TALON_MOTOR_PERCENT);
+        Robot.talonSRX.moveSRX(0);
+        Robot.talonSRX.moveSRX(-Constants.TALON_MOTOR_PERCENT);
     }
 
 

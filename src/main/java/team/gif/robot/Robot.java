@@ -43,7 +43,7 @@ public class Robot extends TimedRobot {
     robotContainer = new RobotContainer();
 
     //These should be at or near the bottom
-    talonSRX.setDefultCommand(new CIMJoystick());
+    talonSRX.setDefaultCommand(new CIMJoystick());
     oi = new OI();
     ui = new UI();
     pigeon.addToShuffleboard( "BAB" , "heading");

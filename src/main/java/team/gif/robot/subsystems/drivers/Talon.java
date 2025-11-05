@@ -22,7 +22,7 @@ public class Talon extends SubsystemBase {
         SRX.setNeutralMode(NeutralMode.Brake);
     }
 
-    public void MoveSRX(double percentOutput) {
+    public void moveSRX(double percentOutput) {
         SRX.set(TalonSRXControlMode.PercentOutput, percentOutput);
     }
 
